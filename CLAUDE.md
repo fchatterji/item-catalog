@@ -37,4 +37,4 @@ SQLite). Frontend: Angular 22 standalone components with signals (Node 26, npm, 
 - Google Sign-In must stay optional (empty `GOOGLE_CLIENT_ID` = no login).
 - Model changes need a migration (CI runs `makemigrations --check`).
 - Public repo: no secrets, client IDs or personal data in code.
-- Commit on the default branch and push.
+- Commit on main and push.
