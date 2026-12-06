@@ -7,7 +7,13 @@ import { ItemFormComponent } from './item-form.component';
 import { ItemService } from './item.service';
 import { flushPromises } from './testing';
 
-const dune: Item = { id: 1, name: 'Dune', description: 'Novel', category: 10, category_name: 'Books' };
+const dune: Item = {
+  id: 1,
+  name: 'Dune',
+  description: 'Novel',
+  category: 10,
+  category_name: 'Books',
+};
 
 describe('ItemFormComponent', () => {
   let fixture: ComponentFixture<ItemFormComponent>;
@@ -19,9 +25,9 @@ describe('ItemFormComponent', () => {
 
   async function setup(id: string | null): Promise<ItemFormComponent> {
     itemService = {
-      getItem: vi.fn().mockImplementation(async (itemId: number) =>
-        itemId === 1 ? dune : undefined,
-      ),
+      getItem: vi
+        .fn()
+        .mockImplementation(async (itemId: number) => (itemId === 1 ? dune : undefined)),
       create: vi.fn().mockResolvedValue({ ...dune, id: 5 }),
       update: vi.fn().mockResolvedValue(dune),
     };
@@ -72,7 +78,9 @@ describe('ItemFormComponent', () => {
 
     await component.submit();
 
-    expect(itemService.update).toHaveBeenCalledWith(expect.objectContaining({ id: 1, name: 'Dune Messiah' }));
+    expect(itemService.update).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 1, name: 'Dune Messiah' }),
+    );
     expect(itemService.create).not.toHaveBeenCalled();
     expect(component.goBack).toHaveBeenCalled();
   });

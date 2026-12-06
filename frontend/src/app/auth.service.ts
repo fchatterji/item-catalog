@@ -28,9 +28,7 @@ export class AuthService {
 
   async loadConfig(): Promise<void> {
     try {
-      const config = await firstValueFrom(
-        this.http.get<FrontendConfig>(`${API_URL}/config.json`),
-      );
+      const config = await firstValueFrom(this.http.get<FrontendConfig>(`${API_URL}/config.json`));
       this.googleClientId.set(config.googleClientId ?? '');
     } catch (error) {
       console.error('Could not load frontend config; Google Sign-In disabled.', error);

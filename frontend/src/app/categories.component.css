@@ -1,44 +1,43 @@
 .selected {
-    background-color: #CFD8DC !important;
-    color: white;
+  background-color: #cfd8dc !important;
+  color: white;
 }
 
-
 .categories li {
-    cursor: pointer;
-    background-color: #EEE;
-    border-radius: 4px;
+  cursor: pointer;
+  background-color: #eee;
+  border-radius: 4px;
 }
 
 .categories li.selected:hover {
-    background-color: #BBD8DC !important;
-    color: white;
+  background-color: #bbd8dc !important;
+  color: white;
 }
 
 .categories li:hover {
-    color: #607D8B;
-    background-color: #DDD;
-    left: .1em;
+  color: #607d8b;
+  background-color: #ddd;
+  left: 0.1em;
 }
 
 .categories .text {
-    margin-left: 5%;
+  margin-left: 5%;
 }
 
 .categories .index {
-    color: white;
-    background-color: #607D8B;
-    position: absolute;
-    top: 0px;
-    left: 0px;
-    height: 100%;
-    padding: 10px 0;
-    width: 5%;
-    text-align: center;
-    border-radius: 1px;
+  color: white;
+  background-color: #607d8b;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  height: 100%;
+  padding: 10px 0;
+  width: 5%;
+  text-align: center;
+  border-radius: 1px;
 }
 
 button.delete {
-    background-color: gray !important;
-    color: white;
+  background-color: gray !important;
+  color: white;
 }

@@ -6,8 +6,20 @@ import { ItemService } from './item.service';
 import { ItemsComponent } from './items.component';
 import { flushPromises } from './testing';
 
-const dune: Item = { id: 1, name: 'Dune', description: 'Novel', category: 10, category_name: 'Books' };
-const chess: Item = { id: 2, name: 'Chess', description: 'Game', category: 20, category_name: 'Games' };
+const dune: Item = {
+  id: 1,
+  name: 'Dune',
+  description: 'Novel',
+  category: 10,
+  category_name: 'Books',
+};
+const chess: Item = {
+  id: 2,
+  name: 'Chess',
+  description: 'Game',
+  category: 20,
+  category_name: 'Games',
+};
 
 describe('ItemsComponent', () => {
   let fixture: ComponentFixture<ItemsComponent>;

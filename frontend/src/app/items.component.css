@@ -6,7 +6,7 @@
 
 .items:hover {
   opacity: 0.8;
-  left: .1em;
+  left: 0.1em;
 }
 
 .items .delete {
@@ -17,12 +17,12 @@
 
 .items .panel-heading {
   color: white;
-  background-color: #607D8B;
+  background-color: #607d8b;
 }
 
 .glyphicon {
   color: white;
-  background-color: #607D8B;
+  background-color: #607d8b;
   border-radius: 50%;
   width: 10%;
   height: 10%;
