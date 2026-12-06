@@ -1,16 +1,33 @@
-<div *ngFor="let item of items">
-
-  <div class="panel panel-default items" (click)="gotoDetail(item)">
-    <div class="panel-heading">
-      <p class="panel-title">
-        {{ item.name }} / {{ item.category_name }}
-        <span class="delete badge" (click)="delete(item); $event.stopPropagation()">x</span>
-      </p>
-
+@for (item of items(); track item.id) {
+  <div>
+    <div
+      class="panel panel-default items"
+      tabindex="0"
+      (click)="gotoDetail(item)"
+      (keydown.enter)="gotoDetail(item)"
+    >
+      <div class="panel-heading">
+        <p class="panel-title">
+          {{ item.name }} / {{ item.category_name }}
+          <span
+            class="delete badge"
+            role="button"
+            tabindex="0"
+            aria-label="Delete item"
+            (click)="delete(item); $event.stopPropagation()"
+            (keydown.enter)="delete(item); $event.stopPropagation()"
+            >x</span
+          >
+        </p>
+      </div>
+      <div class="panel-body">{{ item.description }}</div>
     </div>
-    <div class="panel-body">{{ item.description }}</div>
-
   </div>
-</div>
+}
 
-<button class="glyphicon glyphicon-plus btn" data-toggle="tooltip" title="Add a new item" data-animation="true" (click)="addItem(item)"></button>
+<button
+  class="glyphicon glyphicon-plus btn"
+  title="Add a new item"
+  aria-label="Add a new item"
+  (click)="addItem()"
+></button>

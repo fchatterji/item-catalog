@@ -1,23 +1,33 @@
 <div class="container">
   <h1>Item Form</h1>
-  <form #form="ngForm" (ngSubmit)="submit(form.value)">
-
+  <form #form="ngForm" (ngSubmit)="submit()">
     <div>
       <label for="name">Name</label>
-      <input type="text" id="name" required [(ngModel)]="item && item.name" name="name"></div>
+      <input type="text" id="name" name="name" required maxlength="100" [(ngModel)]="item().name" />
+    </div>
 
     <div>
       <label for="description">Description</label>
-      <input type="text" id="description" [(ngModel)]="item && item.description" name="description"></div>
+      <input
+        type="text"
+        id="description"
+        name="description"
+        required
+        maxlength="500"
+        [(ngModel)]="item().description"
+      />
+    </div>
 
     <div>
       <label for="category">Category</label>
-      <select id="category" required [(ngModel)]="item && item.category" name="category">
-        <option *ngFor="let category of categories" [value]="category.id">{{category.name}}</option>
+      <select id="category" name="category" required [(ngModel)]="item().category">
+        @for (category of categories(); track category.id) {
+          <option [ngValue]="category.id">{{ category.name }}</option>
+        }
       </select>
     </div>
 
-    <button type="submit" class="btn btn-default">Submit</button>
+    <button type="submit" class="btn btn-default" [disabled]="form.invalid">Submit</button>
   </form>
 </div>
 

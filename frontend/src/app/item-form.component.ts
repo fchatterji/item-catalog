@@ -1,68 +1,50 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { ActivatedRoute, Router, Params } from '@angular/router';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 
-import { CategoryService }  from './category.service';
-import { ItemService }  from './item.service';
-
-import { Item } from './item';
 import { Category } from './category';
+import { CategoryService } from './category.service';
+import { Item } from './item';
+import { ItemService } from './item.service';
 
+/** Shows an item for editing (/item/:id) or an empty form to create one (/item). */
 @Component({
   selector: 'my-item-form',
-  templateUrl: 'templates/item-form.component.html',
-  styleUrls: ['css/item-form.component.css'],
+  imports: [FormsModule],
+  templateUrl: './item-form.component.html',
+  styleUrl: './item-form.component.css',
 })
 export class ItemFormComponent implements OnInit {
-  // Component linked to a form that allows the user to view the detail
-  // of an item, create and edit them.
+  private readonly itemService = inject(ItemService);
+  private readonly categoryService = inject(CategoryService);
+  private readonly route = inject(ActivatedRoute);
 
-  item: Item;
-  categories: Category[];
+  readonly categories = signal<Category[]>([]);
+  readonly item = signal<Item>(emptyItem());
 
-  constructor(
-    private itemService: ItemService,
-    private categoryService: CategoryService,
-    private router: Router,
-    private route: ActivatedRoute) { }
+  async ngOnInit(): Promise<void> {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    const [categories, item] = await Promise.all([
+      this.categoryService.getCategories(),
+      id ? this.itemService.getItem(id) : Promise.resolve(undefined),
+    ]);
+    this.categories.set(categories);
+    if (item) {
+      this.item.set({ ...item });
+    }
+  }
 
-  ngOnInit() {
-    // Get categories so that when the user creates a new item,
-    // he can choose it's categories from the list of all categories
-    this.getCategories();
-
-    // Get the item from the database. The id of the item is in the url
-    this.route.params.forEach((params: Params) => {
-      let id = +params['id'];
-      this.itemService.getItem(id)
-        .then(item => this.item = item);
-    });
+  async submit(): Promise<void> {
+    const item = this.item();
+    await (item.id === undefined ? this.itemService.create(item) : this.itemService.update(item));
+    this.goBack();
   }
 
   goBack(): void {
-    // Return to previous visited page
     window.history.back();
-  }
-
-  getCategories() {
-    // Get all categories from the category service
-    this.categoryService.getCategories().then(categories => this.categories = categories);
-  }
-
-  submit(item: Item) {
-    // On form submit, create or update the item
-
-    if (this.item === undefined) {
-      this.item = item;
-      this.itemService.create(this.item)
-        .then(this.goBack);
-    }
-
-    else {
-      this.itemService.update(this.item)
-        .then(this.goBack);
-    }
   }
 }
 
-
-
+function emptyItem(): Item {
+  return { name: '', description: '', category: null };
+}

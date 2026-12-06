@@ -1,16 +1,12 @@
 <div class="container">
+  <nav class="navbar navbar-default">
+    <div class="container-fluid">
+      <h1 class="nav navbar-nav navbar-brand navbar-left">Item catalog</h1>
+      @if (auth.signedIn()) {
+        <a class="nav navbar-nav navbar-right" href="#" (click)="signOut($event)">Sign out</a>
+      }
+    </div>
+  </nav>
 
-<nav class="navbar navbar-default">
-  <div class="container-fluid">
-        <h1 class="nav navbar-nav navbar-brand navbar-left">Item catalog</h1>
-        <a class="nav navbar-nav navbar-right"href="#" (click)="signOut()">Sign out</a>
-  </div>
-  
-
-</nav>
-
-  <router-outlet></router-outlet>
-
-
-
+  <router-outlet />
 </div>

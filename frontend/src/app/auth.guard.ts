@@ -1,27 +1,14 @@
-import { Injectable }     from '@angular/core';
-import { CanActivate, Router,
-  ActivatedRouteSnapshot,
-  RouterStateSnapshot }    from '@angular/router';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+
 import { AuthService } from './auth.service';
 
-@Injectable()
-export class AuthGuard implements CanActivate {
-  /* Class responsible for defining if a user can or cannot activate pages
-  Uses the service AuthService */
-
-  isLoggedIn: boolean;
-
-  constructor(private authService: AuthService, private router: Router) { }
-
-  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
-
-    if (this.authService.isLoggedIn()) { return true; }
-
-    // Store the attempted URL for redirecting
-    this.authService.redirectUrl = state.url;
-
-    // Navigate to the login page
-    this.router.navigate(['/login']);
-    return false;
+/** Sends signed-out users to the login page, remembering where they were going. */
+export const authGuard: CanActivateFn = (_route, state) => {
+  const auth = inject(AuthService);
+  if (auth.isLoggedIn()) {
+    return true;
   }
-}
+  auth.redirectUrl = state.url;
+  return inject(Router).parseUrl('/login');
+};

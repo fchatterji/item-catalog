@@ -1,66 +1,47 @@
-import { Component, Input, OnInit} from '@angular/core';
+import { Component, effect, inject, input, signal, untracked } from '@angular/core';
 import { Router } from '@angular/router';
 
+import { Category } from './category';
 import { Item } from './item';
 import { ItemService } from './item.service';
 
-import { Category } from './category';
-import { CategoryService } from './category.service';
-
+/** Items of the given category, or every item when no category is selected. */
 @Component({
   selector: 'my-items',
-  templateUrl: 'templates/items.component.html',
-  styleUrls: ['css/items.component.css'],
+  templateUrl: './items.component.html',
+  styleUrl: './items.component.css',
 })
+export class ItemsComponent {
+  private readonly router = inject(Router);
+  private readonly itemService = inject(ItemService);
 
-export class ItemsComponent implements OnInit {
-  // Component linked to a list of all items
+  readonly category = input<Category | null>(null);
+  readonly items = signal<Item[]>([]);
 
-  @Input()
-  category: Category;
-  items: Item[];
-
-  constructor(
-    private router: Router,
-    private categoryService: CategoryService,
-    private itemService: ItemService) { }
-
-  getItems() {
-
-    if (this.category === undefined) {
-    // Get all items from the item service
-    this.itemService.getItems().then(items => this.items = items);      
-    }
-    else {
-    // Get all the items of this category
-    this.itemService.getItemsByCategory(this.category.id)
-      .then(items => this.items = items);      
-    }
+  constructor() {
+    effect(() => {
+      const category = this.category();
+      untracked(() => this.loadItems(category));
+    });
   }
 
-  ngOnInit() {
-    this.getItems();
+  private async loadItems(category: Category | null): Promise<void> {
+    const items = category
+      ? await this.itemService.getItemsByCategory(category.id)
+      : await this.itemService.getItems();
+    this.items.set(items);
   }
 
-  ngOnChanges() {
-    this.getItems();
-  }
-
-  addItem() {
+  addItem(): void {
     this.router.navigate(['/item']);
   }
-  
-  gotoDetail(item) {
-    // Navigate to the detail page of an item
+
+  gotoDetail(item: Item): void {
     this.router.navigate(['/item', item.id]);
   }
 
-  delete(item: Item): void {
-    // call the item service to delete an item
-    this.itemService
-      .delete(item.id)
-      .then(() => {
-        this.items = this.items.filter(i => i !== item);
-      });
+  async delete(item: Item): Promise<void> {
+    await this.itemService.delete(item.id!);
+    this.items.update((items) => items.filter((i) => i !== item));
   }
 }

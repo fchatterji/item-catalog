@@ -1,7 +1,8 @@
-export class Item {
-  // Model of the item class, corresponds to the model defined in the backend
-  id: number;
+// Mirrors ItemSerializer in the Django backend. category_name is read-only.
+export interface Item {
+  id?: number;
   name: string;
   description: string;
-  category: number;
+  category: number | null;
+  category_name?: string;
 }

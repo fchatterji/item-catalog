@@ -1,5 +1,3 @@
-/* #docregion , quickstart, toh */
-
 /* Master Styles */
 h1 {
     color: #369;
@@ -7,7 +5,6 @@ h1 {
     font-size: 250%;
 }
 
-/* #enddocregion toh */
 a {
     cursor: pointer;
     cursor: hand;
@@ -41,8 +38,6 @@ nav a:hover {
 nav a.active {
     color: #039be5;
 }
-
-/* #docregion toh */
 
 /* everywhere else */
 

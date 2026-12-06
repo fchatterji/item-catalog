@@ -1,61 +1,46 @@
-import { Component, OnInit} from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, OnInit, inject, signal } from '@angular/core';
 
 import { Category } from './category';
 import { CategoryService } from './category.service';
+import { ItemsComponent } from './items.component';
 
+/** Home page: the list of categories next to the items of the selected one. */
 @Component({
   selector: 'my-categories',
-  templateUrl: 'templates/categories.component.html',
-  styleUrls: ['css/categories.component.css'],
+  imports: [ItemsComponent],
+  templateUrl: './categories.component.html',
+  styleUrl: './categories.component.css',
 })
-
 export class CategoriesComponent implements OnInit {
-  /* Main component, displays a list of categories and associated items */
+  private readonly categoryService = inject(CategoryService);
 
-  categories: Category[];
-  selectedCategory: Category;
+  readonly categories = signal<Category[]>([]);
+  readonly selectedCategory = signal<Category | null>(null);
 
-  constructor(
-    private router: Router,
-    private categoryService: CategoryService) { }
-
-  getCategories() {
-    this.categoryService.getCategories().then(categories => this.categories = categories);
+  async ngOnInit(): Promise<void> {
+    this.categories.set(await this.categoryService.getCategories());
   }
 
-  ngOnInit() {
-    this.getCategories();
+  /** Clicking a category selects it; clicking it again shows all items. */
+  onSelect(category: Category): void {
+    this.selectedCategory.update((selected) => (selected === category ? null : category));
   }
 
-  onSelect(category: Category) {
-    // When a user clicks on a category, it is highlighted
-    if (this.selectedCategory === category) {
-      this.selectedCategory = undefined;
-    } else {
-      this.selectedCategory = category;
+  async add(name: string): Promise<void> {
+    name = name.trim();
+    if (!name) {
+      return;
+    }
+    const category = await this.categoryService.create(name);
+    this.categories.update((categories) => [...categories, category]);
+    this.selectedCategory.set(null);
+  }
+
+  async delete(category: Category): Promise<void> {
+    await this.categoryService.delete(category.id);
+    this.categories.update((categories) => categories.filter((c) => c !== category));
+    if (this.selectedCategory() === category) {
+      this.selectedCategory.set(null);
     }
   }
-
-  add(name: string): void {
-    // add a category to the list and call the service to create it in the database
-    name = name.trim();
-    if (!name) { return; }
-    this.categoryService.create(name)
-      .then(item => {
-        this.categories.push(item);
-        this.selectedCategory = null;
-      });
-  }
-
-  delete(category: Category): void {
-    // delete a category to the list and call the service to delete it in the database
-    this.categoryService
-      .delete(category.id)
-      .then(() => {
-        this.categories = this.categories.filter(c => c !== category);
-        if (this.selectedCategory === category) { this.selectedCategory = null; }
-      });
-  }
-
 }
