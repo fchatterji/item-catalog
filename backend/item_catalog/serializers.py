@@ -1,35 +1,18 @@
 from rest_framework import serializers
+
 from item_catalog.models import Category, Item
 
 
 class CategorySerializer(serializers.ModelSerializer):
-	"""Serializer for the category class.
-
-	See http://www.django-rest-framework.org/api-guide/serializers/ for details
-	on serializers.
-	"""
-
-	class Meta:
-		model = Category
-		fields = ('id', 'name')
+    class Meta:
+        model = Category
+        fields = ("id", "name")
 
 
 class ItemSerializer(serializers.ModelSerializer):
-	"""Serializer for the item class.
+    # Read-only convenience field so the frontend can show the category name.
+    category_name = serializers.CharField(source="category.name", read_only=True)
 
-	See http://www.django-rest-framework.org/api-guide/serializers/ for details
-	on serializers.
-	"""
-
-	"""
-	Read-only field, gets its value by calling the get_category_name method.
-	Adds data to the serialized representation of the object.
-	"""
-	category_name = serializers.SerializerMethodField()
-
-	def get_category_name(self, obj):
-		return obj.category.name
-
-	class Meta:
-		model = Item
-		fields = ('id', 'name', 'description', 'category', 'category_name')
+    class Meta:
+        model = Item
+        fields = ("id", "name", "description", "category", "category_name")

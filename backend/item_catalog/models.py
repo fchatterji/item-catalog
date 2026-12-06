@@ -1,5 +1,3 @@
-from __future__ import unicode_literals
-
 from django.db import models
 
 
@@ -10,17 +8,15 @@ class Category(models.Model):
     name = models.CharField(max_length=100)
 
     class Meta:
-        """
-        A class to define metadata options.
+        ordering = ("created",)
+        verbose_name_plural = "categories"
 
-        https://docs.djangoproject.com/en/1.10/ref/models/options/ for details
-        """
-
-        ordering = ('created',)
+    def __str__(self) -> str:
+        return self.name
 
 
 class Item(models.Model):
-    """An item of the catalog."""
+    """An item of the catalog, belonging to exactly one category."""
 
     created = models.DateTimeField(auto_now_add=True)
     name = models.CharField(max_length=100)
@@ -28,10 +24,7 @@ class Item(models.Model):
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
 
     class Meta:
-        """
-        A class to define metadata options.
+        ordering = ("created",)
 
-        https://docs.djangoproject.com/en/1.10/ref/models/options/ for details
-        """
-
-        ordering = ('created',)
+    def __str__(self) -> str:
+        return self.name

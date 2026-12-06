@@ -1,17 +1,15 @@
-from django.conf.urls import url
-from item_catalog import views
+from django.urls import path
 from rest_framework.urlpatterns import format_suffix_patterns
 
+from item_catalog import views
+
 urlpatterns = [
-    url(r'^categories/$', views.CategoryList.as_view()),
-    url(r'^category/(?P<pk>[0-9]+)/$', views.CategoryDetail.as_view()),
-    url(r'^items/$', views.ItemList.as_view()),
-    url(r'^item/(?P<pk>[0-9]+)/$', views.ItemDetail.as_view()),
+    path("categories/", views.CategoryList.as_view()),
+    path("category/<int:pk>/", views.CategoryDetail.as_view()),
+    path("items/", views.ItemList.as_view()),
+    path("item/<int:pk>/", views.ItemDetail.as_view()),
+    path("config/", views.FrontendConfig.as_view()),
 ]
 
-"""
-Returns a URL pattern list which includes format suffix patterns appended to 
-each of the URL patterns provided.
-See http://www.django-rest-framework.org/api-guide/format-suffixes/ for details
-"""
+# Also serve every endpoint with a format suffix, e.g. /categories.json
 urlpatterns = format_suffix_patterns(urlpatterns)

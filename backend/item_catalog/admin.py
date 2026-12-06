@@ -1,8 +1,6 @@
 from django.contrib import admin
 
-# Register your models here.
+from item_catalog.models import Category, Item
 
-"""
-This project doesn't use django's built in administration portal,
-so nothing to see here
-"""
+admin.site.register(Category)
+admin.site.register(Item)
